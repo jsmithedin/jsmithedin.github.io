@@ -3,8 +3,9 @@ layout: base.njk
 ---
 <main class="site-main">
   <div class="post-header">
-    <a href="/blog/" class="back-link"><i class="ti ti-arrow-left" aria-hidden="true"></i> all posts</a>
-    <p class="header-label"><span class="prompt">$</span> cat ./posts/{{ slug }}.md</p>
+    <a href="/blog/" class="back-link"><span class="jp" lang="ja">戻る</span> <span class="eva-label">All posts</span></a>
+    {% set n = collections.post | postNumber(page.url) %}
+    <p class="header-label"><span class="jp" lang="ja">第{{ n | kanjiNumeral }}話</span> · <span class="eva-label">Post {{ n | pad2 }}</span></p>
     <h1 class="post-title">{{ title }}</h1>
     <div class="post-meta-bar">
       <span class="meta-item"><i class="ti ti-calendar" aria-hidden="true"></i> {{ date | formatDate }}</span>
