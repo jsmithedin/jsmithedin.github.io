@@ -1,18 +1,35 @@
+/* Evangelion UI "Original" palette — https://www.ff.bio/ui/evangelion */
 :root {
-  --bg: #0d0d0d;
-  --bg-surface: #141414;
-  --bg-card: #181818;
-  --bg-card-hover: #1e1e1e;
-  --border: #2a2a2a;
-  --border-hover: #3a3a3a;
-  --text-primary: #e8e6e0;
-  --text-secondary: #888880;
-  --text-muted: #555550;
-  --accent: #c8f542;
-  --accent-dim: #9bbf2e;
-  --prompt: #c8f542;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
-  --font-display: "Syne", sans-serif;
+  --bg: #060405;
+  --surface: #0b0607;
+  --surface-hover: #140a08;
+  --line: #3a2416;
+  --accent: #f08724;
+  --alert: #e31c18;
+  --mint: #5ee39b;
+  --blue: #4c96ff;
+  --ink: #f4ebdd;
+  --text: #d8cbbb;
+  --muted: #a8988a;
+  --glow: 0 0 12px rgba(240, 135, 36, 0.42);
+  --glow-mint: 0 0 10px rgba(94, 227, 155, 0.4);
+  --font-ui: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: "Shippori Mincho B1", serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+
+  /* legacy names, removed once every section is restyled */
+  --bg-surface: var(--surface);
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--surface-hover);
+  --border: var(--line);
+  --border-hover: var(--line);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --accent-dim: var(--accent);
+
   --lang-python: #4c8eff;
   --lang-ts: #3178c6;
   --lang-js: #f7df1e;
@@ -29,8 +46,8 @@ html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
+  color: var(--text);
+  font-family: var(--font-body);
   font-size: clamp(14px, 1vw, 17px);
   line-height: 1.6;
   min-height: 100vh;
@@ -38,13 +55,35 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+/* ── Shared pieces ── */
+.jp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--alert);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.eva-label {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.panel {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  clip-path: var(--clip);
+}
+
 /* ── Nav ── */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--border);
-  background: rgba(13, 13, 13, 0.92);
+  border-bottom: 2px solid var(--accent);
+  background: rgba(6, 4, 5, 0.92);
   backdrop-filter: blur(8px);
 }
 
@@ -56,17 +95,24 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 
 .nav-brand {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 15px;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  white-space: nowrap;
 }
 
-.nav-brand:hover { color: var(--accent); transition: color 0.15s; }
+.nav-brand .jp { text-shadow: none; }
 
 .nav-links {
   display: flex;
@@ -75,15 +121,15 @@ a { color: inherit; text-decoration: none; }
 }
 
 .nav-link {
-  font-size: 13px;
-  color: var(--text-secondary);
+  font-size: 0.85rem;
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 5px;
-  transition: color 0.15s;
+  transition: color 0.15s, text-shadow 0.15s;
 }
 
-.nav-link:hover { color: var(--accent); }
+.nav-link:hover { color: var(--accent); text-shadow: var(--glow); }
 .nav-link .ti { font-size: 15px; }
 
 /* ── Header ── */
@@ -296,28 +342,30 @@ a { color: inherit; text-decoration: none; }
 
 .meta-item .ti { font-size: 12px; }
 
-/* ── Prompt accent ── */
-.prompt { color: var(--prompt); }
-
 /* ── Footer ── */
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
   padding: 1.5rem 2rem;
   max-width: clamp(1100px, 82vw, 1600px);
   margin: 0 auto;
 }
 
 .footer-text {
-  font-size: 11px;
-  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
 .footer-link {
-  color: var(--text-muted);
-  transition: color 0.15s;
+  color: var(--accent);
+  transition: text-shadow 0.15s;
 }
 
-.footer-link:hover { color: var(--accent); }
+.footer-link:hover { text-shadow: var(--glow); }
 
 /* ── Scanline overlay ── */
 body::after {
@@ -327,10 +375,8 @@ body::after {
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
+    rgba(255, 255, 255, 0.025) 0 1px,
+    transparent 1px 3px
   );
   z-index: 9999;
 }

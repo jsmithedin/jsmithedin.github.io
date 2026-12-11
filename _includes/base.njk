@@ -7,7 +7,7 @@
   <meta name="description" content="{{ description or 'Jamie Smith — Principal Engineer. Projects and open source work.' }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;600&family=Shippori+Mincho+B1:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
   <meta property="og:title" content="{{ title or 'jsmithedin' }}">
   <meta property="og:description" content="{{ description or 'Principal engineer. AWS &amp; Python. Applied AI in energy &amp; utilities.' }}">
@@ -31,21 +31,21 @@
 <body>
   <nav class="site-nav">
     <div class="nav-inner">
-      <a href="/" class="nav-brand"><span class="prompt">~/</span>jsmithedin</a>
+      <a href="/" class="nav-brand">jsmithedin <span class="jp" lang="ja">エジンバラ支部</span></a>
       <div class="nav-links">
-        <a href="/blog/" class="nav-link"><i class="ti ti-pencil" aria-hidden="true"></i> blog</a>
+        <a href="/blog/" class="nav-link"><i class="ti ti-pencil" aria-hidden="true"></i> <span class="eva-label">blog</span></a>
         <a href="https://github.com/jsmithedin" class="nav-link" target="_blank" rel="noopener">
-          <i class="ti ti-brand-github" aria-hidden="true"></i> github</a>
+          <i class="ti ti-brand-github" aria-hidden="true"></i> <span class="eva-label">github</span></a>
         <a href="https://www.linkedin.com/in/jamie-smith-engineer" class="nav-link" target="_blank" rel="noopener">
-          <i class="ti ti-brand-linkedin" aria-hidden="true"></i> linkedin</a>
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i> <span class="eva-label">linkedin</span></a>
       </div>
     </div>
   </nav>
   {{ content | safe }}
   <footer class="site-footer">
     <p class="footer-text">
-      <span class="prompt">$</span> built {{ build.time }} &mdash;
-      <a href="https://github.com/jsmithedin/jsmithedin.github.io" class="footer-link">source</a>
+      <span class="jp" lang="ja">構築</span> BUILT {{ build.time }} &mdash;
+      <a href="https://github.com/jsmithedin/jsmithedin.github.io" class="footer-link">SOURCE</a>
     </p>
   </footer>
   <script>{% inlineJS %}</script>
