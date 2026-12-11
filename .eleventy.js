@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const markdownIt = require("markdown-it");
 const hljs = require("highlight.js");
+const eva = require("./lib/eva");
 
 const LANG_MAP = {
   Python: "lang-python",
@@ -41,6 +42,16 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("displayTags", (tags) =>
     (tags || []).filter((t) => t !== "post")
   );
+
+  // Evangelion labels and home page readouts
+  eleventyConfig.addFilter("kanjiNumeral", eva.kanjiNumeral);
+  eleventyConfig.addFilter("activity", (posts, months = 12) =>
+    eva.postsPerMonth((posts || []).map((p) => new Date(p.date)), months, new Date())
+  );
+  eleventyConfig.addFilter("syncPercent", eva.syncPercent);
+  eleventyConfig.addFilter("triadCode", eva.triadCode);
+  eleventyConfig.addFilter("postNumber", eva.postNumber);
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
 
   // Custom markdown-it renderer preserving terminal aesthetic class names
   const md = markdownIt({ html: false, linkify: true, typographer: true });
