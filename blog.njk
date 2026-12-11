@@ -1,5 +1,7 @@
 ---
 layout: base.njk
+eleventyImport:
+  collections: ["post"]
 permalink: /blog/
 title: blog — Jamie Smith
 description: Technical writing on AWS, Python, applied AI, and other stuff.
@@ -9,15 +11,13 @@ description: Technical writing on AWS, Python, applied AI, and other stuff.
   <header class="site-header">
     <div class="header-inner">
       <div class="header-text">
-        <p class="header-label"><span class="prompt">$</span> ls -lt ./posts/</p>
+        <p class="header-label"><span class="jp" lang="ja">全記録</span> · <span class="eva-label">Archive</span></p>
         <h1 class="header-title">writing</h1>
         <p class="header-subtitle">AWS, Python, applied AI, other stuff. Mostly things I found vaguely interesting.</p>
       </div>
-      <div class="header-stats">
-        <div class="stat">
-          <span class="stat-value">{{ collections.post | length }}</span>
-          <span class="stat-label">posts</span>
-        </div>
+      <div class="triad-node triad-node--solo">
+        <span class="triad-name"><span class="eva-label">Archive·1</span> <span class="jp" lang="ja">記録庫</span></span>
+        <span class="triad-value">{{ collections.post | length | pad2 }} POSTS</span>
       </div>
     </div>
   </header>

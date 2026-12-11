@@ -1,32 +1,52 @@
 ---
 layout: base.njk
+eleventyImport:
+  collections: ["post"]
 permalink: /
 title: Jamie Smith — projects
 description: Jamie Smith — Principal Engineer. Projects and open source work.
 ---
 
 <main class="site-main">
+  {% set activity = collections.post | activity %}
   <header class="site-header">
-    <div class="header-inner">
+    <div class="hero">
       <div class="header-text">
-        <p class="header-label"><span class="prompt">$</span> ls --sort=date ./</p>
+        <p class="header-label"><span class="jp" lang="ja">人事記録</span> · <span class="eva-label">Personnel file</span></p>
         <h1 class="header-title">Jamie Smith</h1>
         <p class="header-subtitle">Principal engineer. AWS &amp; Python. Applied AI in energy &amp; utilities.</p>
+        <div class="waveform">
+          <div class="waveform-head">
+            <span><span class="jp" lang="ja">投稿波形</span> · <span class="eva-label">Signal / last 12 months</span></span>
+            <span class="waveform-sync">● SYNC {{ activity | syncPercent }}%</span>
+          </div>
+          <canvas class="waveform-canvas" data-activity='{{ activity | dump }}' aria-hidden="true"></canvas>
+        </div>
       </div>
-      <div class="header-stats">
-        <div class="stat">
-          <span class="stat-value">{{ collections.post | length }}</span>
-          <span class="stat-label">posts</span>
+
+      <div class="triad" aria-label="Site stats">
+        <div class="triad-head">
+          <span><span class="jp" lang="ja">三者合議</span> · <span class="eva-label">Triad consensus</span></span>
+          <span class="triad-code">CODE {{ collections.post | triadCode }}</span>
         </div>
-        <div class="stat-divider">/</div>
-        <div class="stat">
-          <span class="stat-value">{{ repos | length }}</span>
-          <span class="stat-label">repos</span>
+        <div class="triad-node">
+          <span class="triad-name"><span class="eva-label">Archive·1</span> <span class="jp" lang="ja">記録庫</span></span>
+          <span class="triad-value">{{ collections.post | length | pad2 }} POSTS</span>
+          <span class="triad-status" lang="ja">可決</span>
         </div>
-        <div class="stat-divider">/</div>
-        <div class="stat">
-          <span class="stat-value">Edinburgh</span>
-          <span class="stat-label">location</span>
+        <div class="triad-node">
+          <span class="triad-name"><span class="eva-label">Forge·2</span> <span class="jp" lang="ja">工房</span></span>
+          <span class="triad-value">{{ repos | length | pad2 }} REPOS</span>
+          <span class="triad-status" lang="ja">可決</span>
+        </div>
+        <div class="triad-node">
+          <span class="triad-name"><span class="eva-label">Station·3</span> <span class="jp" lang="ja">拠点</span></span>
+          <span class="triad-value">EDI 55.9°N</span>
+          <span class="triad-status" lang="ja">可決</span>
+        </div>
+        <div class="triad-result">
+          <span class="eva-label">Resolution</span>
+          <b class="triad-result-value" lang="ja">決議可決 3/3</b>
         </div>
       </div>
     </div>
@@ -34,7 +54,7 @@ description: Jamie Smith — Principal Engineer. Projects and open source work.
 
   <section class="repos-section">
     <div class="section-heading">
-      <span class="section-label"><span class="prompt">$</span> tail -3 ./posts/</span>
+      <span class="section-label">■ Latest transmissions <span class="jp" lang="ja">最新通信</span></span>
       <a href="/blog/" class="section-link"><i class="ti ti-arrow-right" aria-hidden="true"></i> all posts</a>
     </div>
     <div class="blog-preview">
@@ -60,7 +80,7 @@ description: Jamie Smith — Principal Engineer. Projects and open source work.
 
   <section class="repos-section">
     <div class="section-heading">
-      <span class="section-label"><span class="prompt">$</span> ls --sort=date ./projects/</span>
+      <span class="section-label">■ Active projects <span class="jp" lang="ja">開発案件</span></span>
     </div>
     <div class="repo-grid" aria-label="Project repositories">
       {% for repo in repos %}
